@@ -4,7 +4,7 @@
   "description": "Objective-driven optimization agent — you bring the goal, Minerva finds the wisest move, proven by your Dynatrace data",
   "type": "module",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",

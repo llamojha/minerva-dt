@@ -1,0 +1,23 @@
+node_modules
+dist
+.git
+.env
+.env.*
+!.env.example
+.vercel
+.venv
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Not needed in the image
+video
+demo
+demo-app
+gen
+docs
+.agents
+.claude
+.kiro
+.memory
+api

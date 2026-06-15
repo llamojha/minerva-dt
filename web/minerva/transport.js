@@ -10,9 +10,20 @@
 (function () {
   // API base: same-origin by default — the site and the API are one origin both locally
   // (`npm run dev` serves web/ + /api on :8787) and in production (Vercel static + /api function).
-  // `?api=…` overrides (e.g. a legacy split python:8080 → node:8787 setup). All routes are /api/*.
+  // The app may be mounted under a path prefix (e.g. a shared ALB at /minerva), so we DERIVE the
+  // prefix from THIS script's own URL (.../<prefix>/minerva/transport.js) rather than assuming root
+  // — robust regardless of the current path. `?api=…` overrides; the :8080 legacy split still wins.
   const params = new URLSearchParams(location.search);
-  const base = params.get("api") || (location.port === "8080" ? "http://localhost:8787" : "");
+  function derivePrefix() {
+    const src = document.currentScript && document.currentScript.src;
+    if (!src) return "";
+    // .../<prefix>/minerva/transport.js → <prefix> ("" at root, "/minerva" under a prefix)
+    return new URL(src).pathname.replace(/\/minerva\/transport\.js$/, "");
+  }
+  const base =
+    params.get("api") ||
+    (location.port === "8080" ? "http://localhost:8787" : "") ||
+    derivePrefix();
   const API = base + "/api";
   // ?speed=N scales replay cadence (0 = instant). Omitted = real recorded cadence.
   const SPEED = params.get("speed");
